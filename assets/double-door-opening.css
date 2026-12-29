@@ -1,0 +1,595 @@
+.double-door-opening-scene {
+  display: none;
+}
+
+html.opening-mode-doors .overlay {
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  isolation: isolate;
+  background: transparent;
+  transition: opacity .28s ease, visibility .28s ease;
+}
+
+html.opening-mode-doors .overlay::before,
+html.opening-mode-doors .overlay::after,
+html.opening-mode-doors .overlay-card::before,
+html.opening-mode-doors .overlay-card::after {
+  display: none !important;
+  content: none !important;
+}
+
+html.opening-mode-doors .overlay-card,
+html.opening-mode-doors .overlay-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transform: none;
+  animation: none;
+  transition: none;
+  background: transparent;
+}
+
+html.opening-mode-doors .overlay-scene > :not(.double-door-opening-scene) {
+  display: none !important;
+}
+
+html.opening-mode-doors .double-door-opening-scene {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  background: transparent;
+  perspective: 1800px;
+}
+
+html.opening-mode-doors:not(.double-door-assets-ready) .double-door-opening-scene {
+  background: var(--opening-envelope-backdrop, #201b1a);
+}
+
+html.opening-mode-doors:not(.double-door-assets-ready) .double-door-leaf {
+  visibility: hidden;
+}
+
+html.opening-mode-doors:not(.double-door-assets-ready) .double-door-contour-trace {
+  visibility: hidden;
+}
+
+html.opening-mode-doors .double-door-artboard {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+html.opening-mode-doors .double-door-light-bloom,
+html.opening-mode-doors .double-door-anamorphic-flare {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+}
+
+html.opening-mode-doors .double-door-light-bloom {
+  width: min(78vw, 480px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 246, 222, .34), rgba(235, 208, 140, .08) 38%, transparent 68%);
+  filter: blur(34px);
+  transform: translate(-50%, -50%) scale(.65);
+}
+
+html.opening-mode-doors .double-door-anamorphic-flare {
+  width: min(76vw, 620px);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 248, 225, .92) 50%, transparent);
+  box-shadow: 0 0 16px 2px rgba(235, 208, 140, .62);
+  transform: translate(-50%, -50%) scaleX(.1);
+}
+
+html.opening-mode-doors .double-door-leaf {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: transform 1.12s cubic-bezier(.2, .74, .2, 1);
+}
+
+html.opening-mode-doors .double-door-leaf--left {
+  transform: translate3d(0, 0, 0);
+  transform-origin: center;
+  transition-duration: 1.04s;
+}
+
+html.opening-mode-doors .double-door-leaf--right {
+  transform: translate3d(12%, 0, 0) rotateY(0deg);
+  transform-origin: right center;
+  transition-duration: .94s;
+}
+
+html.opening-mode-doors .double-door-leaf img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+  transition: filter .28s ease;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+html.opening-mode-doors .double-door-leaf--left img {
+  filter: drop-shadow(8px 0 16px rgba(18, 12, 8, .3));
+}
+
+html.opening-mode-doors .double-door-leaf--right img {
+  filter: drop-shadow(-8px 0 16px rgba(18, 12, 8, .3));
+}
+
+html.opening-mode-doors .double-door-left-seam-mask {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+html.opening-mode-doors .double-door-left-seam-mask path {
+  fill: none;
+  stroke: #d5d5d5;
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+html.opening-mode-doors body.locked .hero img,
+html.opening-mode-doors body.locked .hero video {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: translate3d(0, var(--apple-hero-media-y, 0px), 0) scale(var(--apple-hero-media-scale, 1.03)) !important;
+  filter: none !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 var(--apple-hero-media-mask-start, 100%), transparent var(--apple-hero-media-mask-end, 112%)) !important;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 var(--apple-hero-media-mask-start, 100%), transparent var(--apple-hero-media-mask-end, 112%)) !important;
+}
+
+html.opening-mode-doors body.locked .hero-scroll-hint,
+html.opening-mode-doors body.locked #heroParticles,
+html.opening-mode-doors body.locked .hero-hud {
+  display: none !important;
+}
+
+html.opening-mode-doors body.locked .hero-label,
+html.opening-mode-doors body.locked .hero-name,
+html.opening-mode-doors body.locked .hero-date {
+  animation: none !important;
+  opacity: 0 !important;
+}
+
+html.opening-mode-doors .double-door-seal,
+html.opening-mode-doors .double-door-caption {
+  position: absolute;
+  z-index: 3;
+  border: 0;
+  color: #fffaf2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.opening-mode-doors .double-door-seal {
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: clamp(112px, min(32vw, 16vh), 156px);
+  min-width: 112px;
+  max-width: 156px;
+  aspect-ratio: 1;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  isolation: isolate;
+  overflow: visible;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+}
+
+html.opening-mode-doors .overlay.double-door-seal-flashing .double-door-seal {
+  transform: translate(-50%, -50%) scale(.94);
+}
+
+html.opening-mode-doors .double-door-seal::before,
+html.opening-mode-doors .double-door-seal::after {
+  position: absolute;
+  border-radius: 50%;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.opening-mode-doors .double-door-seal::before {
+  z-index: 0;
+  inset: -36%;
+  background: radial-gradient(circle, rgba(255, 242, 203, .9), rgba(229, 183, 94, .36) 35%, transparent 72%);
+  filter: blur(8px);
+}
+
+html.opening-mode-doors .double-door-seal::after {
+  z-index: 2;
+  inset: -10%;
+  border: 1px solid rgba(255, 229, 173, .9);
+  box-shadow: 0 0 12px rgba(220, 174, 82, .36);
+}
+
+html.opening-mode-doors .double-door-seal > img {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, .32));
+  transition: opacity .08s linear;
+  transform-origin: center;
+}
+
+html.opening-mode-doors .double-door-fracture-beam {
+  position: absolute;
+  z-index: 3;
+  top: -16%;
+  left: 50%;
+  width: 2px;
+  height: 132%;
+  background: linear-gradient(180deg, transparent, rgba(255, 253, 245, .95) 25%, #ebd08c 50%, rgba(255, 253, 245, .95) 75%, transparent);
+  box-shadow: 0 0 18px 3px rgba(255, 248, 225, .85);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) scaleY(0);
+  transform-origin: center 68%;
+}
+
+html.opening-mode-doors .double-door-seal-reflection {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(118deg, transparent 35%, rgba(255, 255, 255, .04) 44%, rgba(255, 252, 240, .72) 49%, rgba(255, 250, 232, .16) 53%, transparent 65%);
+  background-size: 240% 240%;
+  mix-blend-mode: screen;
+  opacity: .68;
+  pointer-events: none;
+  -webkit-mask-image: var(--double-door-seal-image);
+  mask-image: var(--double-door-seal-image);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  animation: doubleDoorSealReflectionSweep 5.2s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+
+html.opening-mode-doors .double-door-seal-fragments {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.opening-mode-doors .double-door-seal-half {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background-image: var(--double-door-seal-image);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  filter: drop-shadow(0 2px 3px rgba(18, 12, 8, .28));
+  transition: transform .68s cubic-bezier(.25, 1, .5, 1), opacity .58s ease;
+  will-change: transform, opacity;
+}
+
+html.opening-mode-doors .double-door-seal-half--left {
+  clip-path: polygon(0 0, 52% 0, 47% 13%, 55% 27%, 46% 42%, 53% 57%, 47% 72%, 54% 87%, 50% 100%, 0 100%);
+  transform-origin: 82% 50%;
+}
+
+html.opening-mode-doors .double-door-seal-half--right {
+  clip-path: polygon(52% 0, 100% 0, 100% 100%, 50% 100%, 54% 87%, 47% 72%, 53% 57%, 46% 42%, 55% 27%, 47% 13%);
+  transform-origin: 18% 50%;
+}
+
+html.opening-mode-doors .overlay.double-door-seal-shattering .double-door-seal-fragments {
+  opacity: 1;
+}
+
+html.opening-mode-doors .overlay.double-door-seal-shattering .double-door-seal-half--left {
+  transform: translate3d(-54px, 36px, 0) rotate(-25deg) scale(.84);
+  opacity: 0;
+}
+
+html.opening-mode-doors .overlay.double-door-seal-shattering .double-door-seal-half--right {
+  transform: translate3d(56px, 40px, 0) rotate(27deg) scale(.82);
+  opacity: 0;
+}
+
+html.opening-mode-doors .seal-crumb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  border-radius: 2px;
+  background: linear-gradient(145deg, #ffe4a1 0%, #c88330 58%, #774018 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 245, 209, .65), 0 1px 3px rgba(35, 19, 8, .42);
+  clip-path: polygon(50% 0, 100% 35%, 78% 100%, 14% 84%, 0 28%);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+html.opening-mode-doors .seal-spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff9df 0%, #f4d58c 42%, #ba792e 100%);
+  box-shadow: 0 0 8px 2px rgba(255, 226, 157, .72);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+html.opening-mode-doors .double-door-contour-trace {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity .28s ease;
+}
+
+html.opening-mode-doors .double-door-contour-trace path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+html.opening-mode-doors .double-door-contour-base {
+  stroke: url(#doubleDoorGoldBase);
+  stroke-width: 1.2;
+  opacity: .82;
+}
+
+html.opening-mode-doors .double-door-contour-glint {
+  stroke: #fff6dc;
+  stroke-dasharray: .05 .95;
+  stroke-dashoffset: 1;
+  stroke-width: 1.8;
+  opacity: .82;
+  filter: url(#doubleDoorGoldGlow);
+  animation: doubleDoorAmbientGlint 6.4s ease-in-out infinite;
+  transition: opacity .24s ease;
+}
+
+html.opening-mode-doors .double-door-contour-sweep {
+  stroke: url(#doubleDoorGoldLine);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-width: 2.2;
+  opacity: 0;
+  filter: url(#doubleDoorGoldGlow);
+}
+
+html.opening-mode-doors .double-door-seal:focus-visible,
+html.opening-mode-doors .double-door-caption:focus-visible {
+  outline: 2px solid rgba(255, 244, 207, .9);
+  outline-offset: 6px;
+}
+
+html.opening-mode-doors .double-door-caption {
+  left: 50%;
+  bottom: calc(7vh + env(safe-area-inset-bottom, 0px));
+  padding: 18px 12px 10px;
+  background: transparent;
+  color: var(--double-door-caption-color, #fffaf2);
+  font-family: var(--double-door-caption-font, var(--font-body, "Cormorant Garamond", Georgia, serif));
+  font-size: calc(.78rem * var(--opening-caption-size-scale, 1));
+  font-weight: 500;
+  letter-spacing: .22em;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+  width: min(88vw, 520px);
+  white-space: normal;
+  transform: translateX(-50%);
+  transition: opacity .26s ease, transform .26s ease;
+}
+
+html.opening-mode-doors.double-door-caption-hidden .double-door-caption {
+  display: none !important;
+}
+
+html.opening-mode-doors .double-door-caption::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 26px;
+  height: 1px;
+  background: color-mix(in srgb, var(--opening-accent, #f2c06f) 74%, white);
+  content: "";
+  transform: translateX(-50%);
+}
+
+html.opening-mode-doors .overlay.double-door-opening-active .double-door-leaf {
+  will-change: transform;
+}
+
+html.opening-mode-doors .overlay.double-door-opening-active .double-door-contour-glint {
+  animation: none;
+  opacity: 0;
+}
+
+html.opening-mode-doors .overlay.double-door-seal-shattering .double-door-seal > img {
+  opacity: 0;
+}
+
+html.opening-mode-doors .overlay.double-door-seal-shattering .double-door-seal-reflection {
+  opacity: 0;
+  animation-play-state: paused;
+}
+
+html.opening-mode-doors .overlay.double-door-seal-flashing .double-door-seal::before {
+  animation: doubleDoorSealFlash .38s ease-out both;
+}
+
+html.opening-mode-doors .overlay.double-door-seal-flashing .double-door-seal::after {
+  animation: doubleDoorSealRing .38s cubic-bezier(.16, .78, .25, 1) both;
+}
+
+html.opening-mode-doors .overlay.double-door-seal-flashing .double-door-seal > img {
+  animation: doubleDoorSealPulse .38s ease-out both;
+}
+
+html.opening-mode-doors .overlay.double-door-seal-flashing .double-door-fracture-beam {
+  animation: doubleDoorFractureBeam .42s cubic-bezier(.16, .78, .25, 1) both;
+}
+
+html.opening-mode-doors .overlay.double-door-seal-shattering .double-door-seal-fragments {
+  opacity: 1;
+}
+
+html.opening-mode-doors .overlay.double-door-contour-tracing .double-door-contour-sweep {
+  animation: doubleDoorContourDraw .98s cubic-bezier(.38, .02, .28, 1) both;
+}
+
+html.opening-mode-doors .overlay.double-door-seal-shattering .double-door-anamorphic-flare {
+  animation: doubleDoorAnamorphicFlare .72s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+html.opening-mode-doors .overlay.double-door-seal-shattering .double-door-light-bloom {
+  animation: doubleDoorLightBloom 1.16s ease-out both;
+}
+
+html.opening-mode-doors .overlay.double-door-flap-open .double-door-contour-trace {
+  opacity: 0;
+}
+
+html.opening-mode-doors .overlay.double-door-flap-open .double-door-leaf--right {
+  transform: translate3d(12%, 0, 0) rotateY(110deg);
+}
+
+html.opening-mode-doors .overlay.double-door-panel-opening .double-door-leaf--left {
+  transform: translate3d(-105%, 0, 0);
+}
+
+html.opening-mode-doors .overlay.double-door-seal-shattering .double-door-seal {
+  pointer-events: none;
+}
+
+html.opening-mode-doors .overlay.double-door-opening-active .double-door-caption {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 10px);
+}
+
+@keyframes doubleDoorAmbientGlint {
+  0% { opacity: 0; stroke-dashoffset: 1; }
+  12% { opacity: .86; }
+  76% { opacity: .86; stroke-dashoffset: .06; }
+  90%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+
+@keyframes doubleDoorContourDraw {
+  0% { opacity: 0; stroke-dashoffset: 1; }
+  8% { opacity: .88; }
+  100% { opacity: .78; stroke-dashoffset: 0; }
+}
+
+@keyframes doubleDoorSealFlash {
+  0% { opacity: 0; transform: scale(.72); }
+  28% { opacity: .96; transform: scale(1.08); }
+  100% { opacity: 0; transform: scale(1.48); }
+}
+
+@keyframes doubleDoorSealRing {
+  0% { opacity: 0; transform: scale(.7); }
+  30% { opacity: .95; transform: scale(.94); }
+  100% { opacity: 0; transform: scale(1.36); }
+}
+
+@keyframes doubleDoorSealPulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 5px 12px rgba(0, 0, 0, .32)); }
+  30% { transform: scale(1.08); filter: brightness(1.24) drop-shadow(0 0 8px rgba(255, 226, 157, .74)); }
+}
+
+@keyframes doubleDoorSealReflectionSweep {
+  0%, 100% { background-position: 170% 0%; }
+  50% { background-position: -70% 0%; }
+}
+
+@keyframes doubleDoorFractureBeam {
+  0% { opacity: 0; transform: translateX(-50%) scaleY(0); }
+  24% { opacity: 1; }
+  72% { opacity: .9; transform: translateX(-50%) scaleY(1); }
+  100% { opacity: 0; transform: translateX(-50%) scaleY(.76); }
+}
+
+@keyframes doubleDoorAnamorphicFlare {
+  0% { opacity: 0; transform: translate(-50%, -50%) scaleX(.08); }
+  30% { opacity: .92; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scaleX(1); }
+}
+
+@keyframes doubleDoorLightBloom {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.52); }
+  34% { opacity: .9; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.opening-mode-doors .double-door-leaf,
+  html.opening-mode-doors .double-door-seal,
+  html.opening-mode-doors .double-door-seal-half,
+  html.opening-mode-doors .double-door-seal-reflection,
+  html.opening-mode-doors .double-door-caption {
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  html.opening-mode-doors .double-door-contour-trace path,
+  html.opening-mode-doors .double-door-seal::before,
+  html.opening-mode-doors .double-door-seal::after,
+  html.opening-mode-doors .double-door-seal > img,
+  html.opening-mode-doors .double-door-seal-reflection,
+  html.opening-mode-doors .double-door-fracture-beam,
+  html.opening-mode-doors .double-door-anamorphic-flare,
+  html.opening-mode-doors .double-door-light-bloom {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+  }
+
+  html.opening-mode-doors .double-door-contour-glint {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
